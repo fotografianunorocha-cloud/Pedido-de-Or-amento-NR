@@ -1,0 +1,145 @@
+!DOCTYPE html
+html lang=pt
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleFormulário de Pedido de Orçamentotitle
+    !-- Inclui o Tailwind CSS para um estilo moderno e responsivo --
+    script src=httpscdn.tailwindcss.comscript
+    !-- Adiciona o Google Font Inter --
+    link rel=preconnect href=httpsfonts.googleapis.com
+    link rel=preconnect href=httpsfonts.gstatic.com crossorigin
+    link href=httpsfonts.googleapis.comcss2family=Interwght@400;500;600;700&display=swap rel=stylesheet
+    style
+        body {
+            font-family 'Inter', sans-serif;
+        }
+    style
+head
+body class=bg-gray-100 min-h-screen flex items-center justify-center p-4
+    div class=bg-white p-8 rounded-2xl shadow-xl w-full max-w-2xl mx-auto
+        !-- Logótipo da empresa --
+        div class=flex justify-center mb-8
+            !-- Placeholder com fundo escuro para imitar o logótipo --
+            img src=httpslh7-rt.googleusercontent.comformszAN7BsVCemHVvuzYX_-k0sT8kbmjGD6_MiQdLxZg7cwYyMuvMYDe5GUAGHHTGmlebxGTgKrv6cH-67MU7Q9QJ9m1Ke1PjRiEiIVpur-WELZElaWqdWniBRApEzyKFhora_lFjbOXkOcrB_sfYtvYpqx-B4C36EjrZoaQynQtpPXPPOWyE3OMJ5wPf7GqMFLJ6ub3rwt6rLTSjj_gIxhy_=w779key=q1sh8KMTFsBErhWTFo7Y8w alt=Logótipo NR Fotografia class=w-640 h-auto object-cover
+        div
+        
+        h1 class=text-2xl mdtext-3xl font-bold text-center text-gray-800 mb-2Pedido de Orçamentoh1
+        p class=text-center text-gray-500 mb-8Preenche o formulário para receberes uma proposta personalizada para o teu evento.p
+
+        !-- Ação do formulário a ser processada pelo Formspree --
+        form id=orcamentoForm action=httpsformspree.iofmdklwqlr method=POST class=space-y-6
+            !-- Campo Nome --
+            div
+                label for=nome class=block text-gray-700 font-medium mb-2Nome Completolabel
+                input type=text id=nome name=nome class=w-full px-4 py-3 border border-gray-300 rounded-lg focusoutline-none focusring-2 focusring-blue-500 placeholder=O teu nome completo required
+            div
+
+            !-- Campo Email --
+            div
+                label for=email class=block text-gray-700 font-medium mb-2Emaillabel
+                input type=email id=email name=email class=w-full px-4 py-3 border border-gray-300 rounded-lg focusoutline-none focusring-2 focusring-blue-500 placeholder=o_teu_email@exemplo.com required
+                p id=emailError class=mt-1 text-red-500 text-sm hiddenPor favor, insere um email válido.p
+            div
+
+            !-- Campo Contacto --
+            div
+                label for=contacto class=block text-gray-700 font-medium mb-2Contacto Telefónicolabel
+                input type=tel id=contacto name=contacto class=w-full px-4 py-3 border border-gray-300 rounded-lg focusoutline-none focusring-2 focusring-blue-500 placeholder=912345678 required pattern=[0-9]{9}
+                p id=contactoError class=mt-1 text-red-500 text-sm hiddenPor favor, insere um número de contacto de 9 dígitos.p
+            div
+
+            !-- Campo Data e Hora --
+            div
+                label for=dataHora class=block text-gray-700 font-medium mb-2Data e Hora do Eventolabel
+                input type=datetime-local id=dataHora name=dataHora class=w-full px-4 py-3 border border-gray-300 rounded-lg focusoutline-none focusring-2 focusring-blue-500 required
+            div
+
+            !-- Campo Descrição do Evento --
+            div
+                label for=descricao class=block text-gray-700 font-medium mb-2Descrição do Eventolabel
+                textarea id=descricao name=descricao rows=5 class=w-full px-4 py-3 border border-gray-300 rounded-lg focusoutline-none focusring-2 focusring-blue-500 resize-none placeholder=Detalhes sobre o evento, como tipo, número de convidados, etc. requiredtextarea
+            div
+
+            !-- Área de mensagens de estado --
+            div id=statusMessage class=text-center text-sm font-semibold p-3 rounded-lg hiddendiv
+            
+            !-- Botão de submissão --
+            button type=submit class=w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hoverbg-blue-700 transition-colors duration-300 focusoutline-none focusring-2 focusring-blue-500 focusring-offset-2
+                Pedir Orçamento
+            button
+        form
+    div
+
+    script
+        const form = document.getElementById('orcamentoForm');
+        const emailInput = document.getElementById('email');
+        const contactoInput = document.getElementById('contacto');
+        const emailError = document.getElementById('emailError');
+        const contactoError = document.getElementById('contactoError');
+        const statusMessage = document.getElementById('statusMessage');
+
+         Função para validar o formato do email
+        function validateEmail(email) {
+            const re = ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$;
+            return re.test(String(email).toLowerCase());
+        }
+
+        emailInput.addEventListener('input', () = {
+            if (!validateEmail(emailInput.value) && emailInput.value.length  0) {
+                emailError.classList.remove('hidden');
+            } else {
+                emailError.classList.add('hidden');
+            }
+        });
+
+        contactoInput.addEventListener('input', () = {
+            if (contactoInput.value.length  0 && contactoInput.value.length !== 9) {
+                contactoError.classList.remove('hidden');
+            } else {
+                contactoError.classList.add('hidden');
+            }
+        });
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();  Impede o envio padrão do formulário
+
+             Validação final antes de enviar
+            if (!validateEmail(emailInput.value)  contactoInput.value.length !== 9) {
+                statusMessage.textContent = 'Por favor, corrige os erros do formulário.';
+                statusMessage.className = 'block text-red-700 bg-red-100 font-semibold p-3 rounded-lg';
+                return;
+            }
+
+            statusMessage.textContent = 'A enviar pedido...';
+            statusMessage.className = 'block text-gray-700 bg-gray-200 font-semibold p-3 rounded-lg';
+
+            const formData = new FormData(form);
+
+            try {
+                 Envia os dados do formulário para o Formspree
+                const response = await fetch(form.action, {
+                    method form.method,
+                    body formData,
+                    headers {
+                        'Accept' 'applicationjson'
+                    }
+                });
+
+                if (response.ok) {
+                    statusMessage.textContent = 'Obrigado! O teu pedido de orçamento foi enviado com sucesso. Entraremos em contacto brevemente.';
+                    statusMessage.className = 'block text-green-700 bg-green-100 font-semibold p-3 rounded-lg';
+                    form.reset();  Limpa o formulário
+                } else {
+                    statusMessage.textContent = 'Ocorreu um erro ao enviar o teu pedido. Por favor, tenta novamente.';
+                    statusMessage.className = 'block text-red-700 bg-red-100 font-semibold p-3 rounded-lg';
+                }
+            } catch (error) {
+                console.error('Erro', error);
+                statusMessage.textContent = 'Ocorreu um erro de ligação. Por favor, verifica a tua conexão à internet.';
+                statusMessage.className = 'block text-red-700 bg-red-100 font-semibold p-3 rounded-lg';
+            }
+        });
+    script
+body
+html
